@@ -1,0 +1,45 @@
+{
+  "summary": "First full E2E run of Parkly (backend and frontend). Backend: 28 of 29 pytest tests pass (auth, search/filters/window, listing CRUD plus a 403 check, quote, booking create/overlap/past/own-listing checks, cancel/refund, owner dashboard, upload to object storage and download, soft delete, concurrency). The 1 failure is that brute-force lockout doesn't work. Frontend: all requested flows pass when tested: homepage sections, hero search to /iskanje, text search (Bežigrad=2, BTC=1), type/feature/price filters, marker click shows a preview card, card click highlights the card and moves the map, mobile 390px map/list toggle, detail page with booking widget (live quote, subtotal plus 1,50 € fee) and the three errors (booked slot / outside schedule / past time), register -> book -> checkout steps 1-2 -> confirmation -> 'Plačano' in Prihajajoče, cancel -> Preklicane with 'Vrnjeno', owner dashboard stats/tabs, new listing with a real JPG upload and a map click, edit, appears in search, soft delete, protected route redirect, logout, forgot/reset password, profile update.",
+  "backend_issues": {
+    "critical": [
+      {"endpoint": "POST /api/auth/login", "issue": "Brute-force lockout is ineffective. The identifier is built from request.client.host, which is the ingress/proxy pod IP. That IP changes between requests (seen in the DB: 10.81.4.237 and 10.81.4.238), so failed attempts are split across several login_attempts docs. After 6 wrong passwords the API still returned 401 instead of 429. Fix: take the client IP from the first entry of the X-Forwarded-For header (fall back to request.client.host), or key the lockout on email only.", "priority": "HIGH"}
+    ],
+    "minor": [
+      {"endpoint": "get_current_user (auth.py)", "issue": "The cookie access_token takes precedence over the Authorization Bearer header. An expired or stale cookie gives 401 even when a valid Bearer token is sent. Fall back to the header when cookie decoding fails."},
+      {"endpoint": "GET /api/owner/dashboard", "issue": "N+1 query: one db.users.find_one per distinct renter. Use a single $in query."},
+      {"endpoint": "POST /api/bookings", "issue": "The double-booking lock is an in-process asyncio.Lock. It works now (concurrency test: 1x200, 5x409) but won't protect if the backend runs more than one worker/replica. Consider a unique index or a transactional check."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "OwnerDashboard listing card", "issue": "Slovenian plural is wrong: shows '1 rezervacij' and '0 rezervacij'. Should be 1 rezervacija, 2 rezervaciji, 3-4 rezervacije, 0 or 5+ rezervacij.", "selector": "[data-testid^='owner-listing-']", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Home featured section / search results grid", "issues": ["Listing cards without feature chips are shorter than neighbouring cards, so the bottoms and price rows don't line up. Use h-full flex-col with mt-auto on the price row."]},
+      {"screen": "ListingEditor", "issues": ["'Cena na uro (€)' label and input sit on one line, unlike every other stacked field (the input is inline with max-w-[180px]). Add 'block' to the input."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_parkly_api.py", "/app/backend/tests/test_parkly_concurrency.py", "/app/test_reports/pytest/pytest_results.xml"],
+  "action_items": [
+    "Fix the brute-force lockout identifier: use the X-Forwarded-For client IP (first entry) instead of request.client.host, or lock on email only.",
+    "Fix the Slovenian plural on the owner listing card bookings count.",
+    "Make listing cards equal height, and stack the price input under its label in ListingEditor.",
+    "Optional: in get_current_user, fall back to the Bearer header when the cookie token is invalid or expired."
+  ],
+  "critical_code_review_comments": [
+    "auth.py login: request.client.host behind a K8s ingress is not the end-user IP, so lockout is per proxy pod (see the critical issue above).",
+    "Demo credentials are shown on the login page (Demo računa box). OK for a demo/student project, but remove for production.",
+    "Reset password doesn't invalidate existing sessions or clear login_attempts. Minor.",
+    "Search returns 400 (error banner) if the URL window is in the past, e.g. an old shared link. Consider auto-shifting to the next valid window.",
+    "Code passes the review guidelines: env vars used, _id excluded, Pydantic validation in place, data-testids present on all elements tested, shadcn Calendar used (not the native date picker)."
+  ],
+  "updated_files": ["/app/backend/tests/test_parkly_api.py", "/app/backend/tests/test_parkly_concurrency.py"],
+  "success_rate": {"backend": "96.5% (28/29)", "frontend": "100% of tested flows"},
+  "test_credentials": "Used /app/memory/test_credentials.md (lastnik@parkly.si / Lastnik123!, voznik@parkly.si / Voznik123!). Both hashes start with $2b$, cookies are httpOnly+Secure+SameSite=None, CORS allows credentials for the explicit FRONTEND_URL origin, and seed ensure_user never overwrites an existing user.",
+  "seed_data_creation": "Created TEST users (test_*@example.com, e.g. test_ui_65fb40@example.com, whose password was reset to Changed123!). Created and then soft-deleted TEST listings: 'TEST_Listing Updated' and 'TEST_Concurrency' (TEST owners), plus 'TEST_UI Garaža Rožna Uredi' (created under lastnik@parkly.si via the UI, now active=false, so lastnik's active listing count is still 10). All bookings made by tests were cancelled; one of them was on demo listing 'Parkirno mesto Šiška' on 18.11.2026, 14:00-16:30. Demo accounts' passwords and roles were not changed.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Container date during the test was 11.11.2026 (Europe/Ljubljana). Run the regression suite with: REACT_APP_BACKEND_URL=<url> pytest /app/backend/tests/ -v. test_bruteforce_lockout fails until the lockout fix is in. Creating files under /app/backend/tests triggers a backend hot reload. Leaflet markers report as not visible to Playwright; click them with page.evaluate(el.click()). Registration needs register-confirm-input filled. After the lockout fix, retest: 5 wrong logins then a 6th returns 429.",
+  "rca of the issue": "Lockout: auth.login builds ident = f'{request.client.host}:{email}'. Requests pass through the K8s ingress, so client.host is one of several ingress pod IPs. Reproduction: register a TEST user, send 6 logins with a wrong password, and all 6 return 401. Mongo login_attempts then holds 2 docs for that email (counts 4 and 2). Mitigation: read the X-Forwarded-For header (first IP), or lock on email alone."
+}

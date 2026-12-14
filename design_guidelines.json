@@ -1,0 +1,78 @@
+{
+  "project_name": "Parkly",
+  "archetype": "Modern Mobility & Marketplace (Airbnb + Bolt Inspired)",
+  "language": "sl-SI",
+  "currency": "EUR (€)",
+  "datetime_format": "DD.MM.YYYY, 24h (HH:mm)",
+  "location_context": "Ljubljana, Slovenia (Coordinates: 46.0569, 14.5058)",
+  "colors": {
+    "primary": "#14213D",
+    "primary_hover": "#0E172C",
+    "accent_green": "#22C55E",
+    "accent_green_hover": "#16A34A",
+    "accent_green_light": "#DCFCE7",
+    "background_light": "#F8FAFC",
+    "surface_white": "#FFFFFF",
+    "border_subtle": "#E2E8F0",
+    "text_main": "#0F172A",
+    "text_muted": "#64748B",
+    "tag_garage": "#3B82F6",
+    "tag_covered": "#8B5CF6",
+    "tag_outdoor": "#F59E0B"
+  },
+  "typography": {
+    "font_family_heading": "Plus Jakarta Sans, sans-serif",
+    "font_family_body": "Inter, sans-serif",
+    "headline_hero": "text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-[#14213D]",
+    "headline_section": "text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#14213D]",
+    "headline_card": "text-lg sm:text-xl font-bold text-[#0F172A]",
+    "body_regular": "text-base leading-relaxed text-[#64748B]",
+    "caption_micro": "text-xs font-semibold uppercase tracking-wider text-[#64748B]"
+  },
+  "layout_strategies": {
+    "header": "Glassmorphism sticky header (bg-white/80 backdrop-blur-md border-b border-slate-200 z-50) featuring Parkly logo with green indicator dot, navigation links (Išči parkirišče, Kako deluje, Oddaj mesto, Moje rezervacije), user profile dropdown & language indicator",
+    "hero": "Deep Navy backdrop gradient or bright split layout, headline 'Parkiraj brez skrbi.', subtitle 'Poišči in rezerviraj svoje parkirno mesto še pred prihodom.', central floating search pill with Location, Date, Start Time, End Time & primary action button 'Poišči parkirišče'",
+    "search_split_screen": "Desktop 50/50 split view. Left side: filter controls pill bar + scrollable cards list with price, rating, amenities, distance. Right side: full-height sticky interactive Leaflet map centered on Ljubljana with price markers that highlight when cards are hovered/clicked",
+    "mobile_search": "Toggle button between 'Seznam' (List) and 'Zemljevid' (Map) floating at bottom center of viewport",
+    "details_page": "High-impact photo grid (Airbnb style), quick stats overview, Leaflet location pin preview, amenity chips (EV polnilec, Video nadzor, 24/7 dostop, Pokrito), host info card with trust badge, floating booking widget with automated price calculation (€/h x duration + €1.50 storitev)",
+    "checkout_modal": "Simulated multi-step checkout: Vehicle details (Registrska številka: e.g. LJ-PRK88), Time window confirmation, Mock payment selector (Kreditna kartica, Apple Pay, VALÚ / mBills), zero sensitive data stored indicator",
+    "dashboards": {
+      "user_dashboard": "'Moje rezervacije' with tabs (Aktivne, Prihodnje, Pretekle, Preklicane), QR code digital entry pass modal, directions link to Google Maps, instant cancelation flow with instant notification feedback",
+      "owner_dashboard": "'Nadzorna plošča za lastnike' featuring earnings metrics (€384 ta mesec), spot listings grid, 'Dodaj novo mesto' wizard modal with Leaflet map location picker, photo URL input, pricing settings, and incoming reservation request table"
+    }
+  },
+  "image_urls": {
+    "city_landscapes": [
+      "https://images.unsplash.com/photo-1618425064820-2431df56a80f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA0MTJ8MHwxfHNlYXJjaHw0fHxManVibGphbmElMjBTbG92ZW5pYSUyMGNpdHlzY2FwZSUyMHBhcmtpbmclMjBjYXIlMjBnYXJhZ2V8ZW58MHx8fHwxNzk0NDMwMjU0fDA&ixlib=rb-4.1.0&q=85",
+      "https://images.unsplash.com/photo-1646596494109-83b9435b2091?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA0MTJ8MHwxfHNlYXJjaHwzfHxManVibGphbmElMjBTbG92ZW5pYSUyMGNpdHlzY2FwZSUyMHBhcmtpbmclMjBjYXIlMjBnYXJhZ2V8ZW58MHx8fHwxNzk0NDMwMjU0fDA&ixlib=rb-4.1.0&q=85"
+    ],
+    "parking_garages": [
+      "https://images.unsplash.com/photo-1758448721161-7b3df5ec04b3?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY6ODh8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjB1bmRlcmdyb3VuZCUyMHBhcmtpbmclMjBnYXJhZ2UlMjBjYXIlMjBFViUyMGNoYXJnZXJ8ZW58MHx8fHwxNzk0NDMwMjYxfDA&ixlib=rb-4.1.0&q=85",
+      "https://images.unsplash.com/photo-1758448721043-2cc4eba0e483?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY6ODh8MHwxfHNlYXJjaHwyfHxtb2Rlcm4lMjB1bmRlcmdyb3VuZCUyMHBhcmtpbmclMjBnYXJhZ2UlMjBjYXIlMjBFViUyMGNoYXJnZXJ8ZW58MHx8fHwxNzk0NDMwMjYxfDA&ixlib=rb-4.1.0&q=85",
+      "https://images.unsplash.com/photo-1772385850004-3037a20f9c2b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY6ODh8MHwxfHNlYXJjaHwzfHxtb2Rlcm4lMjB1bmRlcmdyb3VuZCUyMHBhcmtpbmclMjBnYXJhZ2UlMjBjYXIlMjBFViUyMGNoYXJnZXJ8ZW58MHx8fHwxNzk0NDMwMjYxfDA&ixlib=rb-4.1.0&q=85"
+    ],
+    "user_avatars": [
+      "https://images.unsplash.com/photo-1566753323558-f4e0952af115?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxNzV8MHwxfHNlYXJjaHw0fHxtb2Rlcm4lMjB1c2VyJTIwYXZhdGFyJTIwcHJvZmlsZSUyMHBvcnRyYWl0JTIwcGhvdG98ZW58MHx8fHwxNzk0NDMwMjYxfDA&ixlib=rb-4.1.0&q=85",
+      "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxNzV8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjB1c2VyJTIwYXZhdGFyJTIwcHJvZmlsZSUyMHBvcnRyYWl0JTIwcGhvdG98ZW58MHx8fHwxNzk0NDMwMjYxfDA&ixlib=rb-4.1.0&q=85"
+    ]
+  },
+  "component_guidelines": {
+    "buttons": "Primary buttons: bg-[#22C55E] hover:bg-[#16A34A] text-white font-semibold rounded-full px-6 py-3 shadow-md hover:shadow-lg transition-all active:scale-95. Secondary buttons: bg-[#14213D] text-white hover:bg-[#0E172C] rounded-full",
+    "cards": "bg-white border border-slate-200/80 rounded-2xl p-5 shadow-sm hover:shadow-md transition-shadow duration-200 relative overflow-hidden",
+    "inputs": "bg-white border border-slate-300 focus:border-[#22C55E] focus:ring-2 focus:ring-[#22C55E]/20 rounded-xl px-4 py-2.5 text-slate-900 transition-all",
+    "badges": "rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wider",
+    "map_markers": "Custom HTML leaf pins with navy background `#14213D` and green price tag `#22C55E` text. Pulsing green animation for highlighted spot"
+  },
+  "interactive_states": {
+    "loading": "Skeleton pulse overlays with green accent spinner",
+    "empty": "Illustrated empty state with friendly message in Slovenian, e.g. 'Ni najdenih parkirišč za izbrane filtre.'",
+    "success": "Animated checkmark toast notification (Sonner) + celebration modal on reservation confirmation"
+  },
+  "instructions_to_main_agent": [
+    "Ensure all user-facing copy is natural, correct Slovenian language.",
+    "Use European date format (e.g. 24.07.2026) and 24-hour time format (e.g. 14:30). Currency must be EUR (€).",
+    "Add data-testid attributes to all buttons, inputs, cards, links, tabs, and filters for seamless test coverage.",
+    "Ensure Leaflet maps dynamically resize and handle marker selection seamlessly in react-leaflet or vanilla leaflet wrapper.",
+    "Support full end-to-end user journeys: Search -> Map Filter -> Details -> Simulated Checkout -> Booking Confirmation -> Moje Rezervacije -> Owner Dashboard listing creation."
+  ]
+}

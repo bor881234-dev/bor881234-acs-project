@@ -1,0 +1,94 @@
+.price-pin {
+    background: #14213d;
+    color: #fff;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+    box-shadow: 0 6px 16px rgba(20, 33, 61, 0.28);
+    border: 2px solid #fff;
+    transform: translate(-50%, -100%);
+    position: absolute;
+    left: 0;
+    top: 0;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.price-pin::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -6px;
+    width: 10px;
+    height: 10px;
+    background: inherit;
+    border-right: 2px solid #fff;
+    border-bottom: 2px solid #fff;
+    transform: translateX(-50%) rotate(45deg);
+}
+
+.price-pin .dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #22c55e;
+    margin-right: 6px;
+    vertical-align: middle;
+}
+
+.price-pin.active {
+    background: #22c55e;
+    transform: translate(-50%, -100%) scale(1.15);
+    z-index: 1000;
+}
+
+.price-pin.active .dot {
+    background: #fff;
+    animation: pulse-dot 1.4s infinite;
+}
+
+.leaflet-div-icon.pin-wrap {
+    background: transparent;
+    border: none;
+}
+
+.leaflet-container {
+    font-family: "Figtree", sans-serif;
+}
+
+@keyframes pulse-dot {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+@keyframes rise {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.rise {
+    animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.map-grid {
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 44px 44px;
+}
+
+@keyframes draw-check {
+    from { stroke-dashoffset: 48; }
+    to { stroke-dashoffset: 0; }
+}
+
+.check-draw {
+    stroke-dasharray: 48;
+    animation: draw-check 0.7s 0.2s ease-out both;
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
